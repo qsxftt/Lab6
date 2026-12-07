@@ -59,20 +59,19 @@ public class Task1 {
 
     public static void calculate(Scanner scanner, List<CalculationResult> history) {
         FigureType selectedType;
+        FigureType[] types = FigureType.values();
         while (true) {
             System.out.println("\nВыберите фигуру:");
-            System.out.println("1. " + FigureType.TRIANGLE.getTitle());
-            System.out.println("2. " + FigureType.RECTANGLE.getTitle());
+            for (int i = 0; i < types.length; i++) {
+                System.out.println((i + 1) + ". " + types[i].getTitle());
+            }
             System.out.print("Ваш выбор: ");
             int typeChoice = readInt(scanner);
-            if (typeChoice == 1) {
-                selectedType = FigureType.TRIANGLE;
-                break;
-            } else if (typeChoice == 2) {
-                selectedType = FigureType.RECTANGLE;
+            if (typeChoice >= 1 && typeChoice <= types.length) {
+                selectedType = types[typeChoice - 1];
                 break;
             }
-            System.out.println("Нет такого пункта. Введите 1 или 2");
+            System.out.println("Нет такого пункта. Введите число от 1 до " + types.length);
         }
 
         System.out.print("Введите цвет фигуры: ");
@@ -82,22 +81,23 @@ public class Task1 {
         double mainLine;
 
         switch (selectedType) {
-            case TRIANGLE:
+            case TRIANGLE -> {
                 double a = dataVerification(scanner, "Введите первый катет: ");
                 double b = dataVerification(scanner, "Введите второй катет: ");
                 RightTriangle triangle = new RightTriangle(color, a, b);
                 mainLine = triangle.calculateHypotenuse();
                 figure = triangle;
-                break;
-            case RECTANGLE:
+            }
+            case RECTANGLE -> {
                 double width = dataVerification(scanner, "Введите ширину: ");
                 double height = dataVerification(scanner, "Введите высоту: ");
                 Rectangle rectangle = new Rectangle(color, width, height);
                 mainLine = rectangle.calculateDiagonal();
                 figure = rectangle;
-                break;
-            default:
+            }
+            default -> {
                 return;
+            }
         }
 
         CalculationResult result = new CalculationResult(
@@ -179,27 +179,13 @@ public class Task1 {
             int choice = readInt(scanner);
 
             switch (choice) {
-                case 1:
-                    calculate(scanner, history);
-                    break;
-                case 2:
-                    showHistory(history);
-                    break;
-                case 3:
-                    demo();
-                    break;
-                case 4:
-                    info();
-                    break;
-                case 5:
-                    author();
-                    break;
-                case 6:
-                    isRunning = false;
-                    break;
-                default:
-                    System.out.println("Нет такого пункта. Введите число от 1 до 6");
-                    break;
+                case 1 -> calculate(scanner, history);
+                case 2 -> showHistory(history);
+                case 3 -> demo();
+                case 4 -> info();
+                case 5 -> author();
+                case 6 -> isRunning = false;
+                default -> System.out.println("Нет такого пункта. Введите число от 1 до 6");
             }
         }
     }
